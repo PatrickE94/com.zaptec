@@ -56,6 +56,10 @@ class HomeDriver extends Homey.Driver {
       .registerRunListener(async ({ device }) => device.startCharging());
 
     this.homey.flow
+      .getActionCard('home_authorize_charging')
+      .registerRunListener(async ({ device }) => device.authorizeCharging());
+
+    this.homey.flow
       .getActionCard('home_stop_charging')
       .registerRunListener(async ({ device }) => device.stopCharging());
 

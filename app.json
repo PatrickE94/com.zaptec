@@ -1156,6 +1156,24 @@
         ]
       },
       {
+        "id": "authorize_charging",
+        "title": {
+          "en": "Authorize charging",
+          "no": "Autoriser lading"
+        },
+        "hint": {
+          "en": "Authorizes a session that waits for authorization, like authorizing it in the Zaptec app.",
+          "no": "Autoriserer en økt som venter på autorisering, som i Zaptec-appen."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=go"
+          }
+        ]
+      },
+      {
         "id": "stop_charging",
         "title": {
           "en": "Stop charging",
@@ -1437,6 +1455,24 @@
         ]
       },
       {
+        "id": "go2_authorize_charging",
+        "title": {
+          "en": "Authorize charging",
+          "no": "Autoriser lading"
+        },
+        "hint": {
+          "en": "Authorizes a session that waits for authorization, like authorizing it in the Zaptec app.",
+          "no": "Autoriserer en økt som venter på autorisering, som i Zaptec-appen."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=go2"
+          }
+        ]
+      },
+      {
         "id": "go2_stop_charging",
         "title": {
           "en": "Stop charging",
@@ -1669,6 +1705,24 @@
         "title": {
           "en": "Start charging",
           "no": "Start lading"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=home"
+          }
+        ]
+      },
+      {
+        "id": "home_authorize_charging",
+        "title": {
+          "en": "Authorize charging",
+          "no": "Autoriser lading"
+        },
+        "hint": {
+          "en": "Authorizes a session that waits for authorization, like authorizing it in the Zaptec app.",
+          "no": "Autoriserer en økt som venter på autorisering, som i Zaptec-appen."
         },
         "args": [
           {
@@ -1946,6 +2000,24 @@
         "title": {
           "en": "Start charging",
           "no": "Start lading"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=pro"
+          }
+        ]
+      },
+      {
+        "id": "pro_authorize_charging",
+        "title": {
+          "en": "Authorize charging",
+          "no": "Autoriser lading"
+        },
+        "hint": {
+          "en": "Authorizes a session that waits for authorization, like authorizing it in the Zaptec app.",
+          "no": "Autoriserer en økt som venter på autorisering, som i Zaptec-appen."
         },
         "args": [
           {
