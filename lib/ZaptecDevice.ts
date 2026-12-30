@@ -172,7 +172,8 @@ export abstract class ZaptecDevice extends ZaptecAccountDevice {
    * Send command to resume a paused charging session.
    *
    * Zaptec has no command to start a new session, so when it rejects the
-   * resume we read the charger state to tell the user why.
+   * resume we read the charger state to tell the user why. A new session that
+   * only waits for authorization is authorized instead.
    */
   public async startCharging() {
     try {
@@ -186,6 +187,12 @@ export abstract class ZaptecDevice extends ZaptecAccountDevice {
         this.logToDebug(`Resume rejected, the charger is already charging`);
         return true;
       }
+      if (reason === 'awaiting_authorization') {
+        // Asking to start is the owner's authorization, like tapping authorize in the Zaptec app.
+        this.logToDebug(`Resume rejected, authorizing the waiting session instead`);
+        await this.authorizeCharging();
+        return true;
+      }
 
       this.logToDebug(`startCharging failure: ${e}`, e);
       if (reason === undefined) throw new Error(`Failed to turn on the charger: ${e}`);
@@ -193,6 +200,20 @@ export abstract class ZaptecDevice extends ZaptecAccountDevice {
         `${this.homey.__('errors.failed_resume_charging')}: ${this.homey.__(`errors.resume_${reason}`)}`,
         { cause: e },
       );
+    }
+  }
+
+  /**
+   * Authorize a session that waits for authorization (authorization required
+   * on the installation, car connected, no RFID tag or app authorization yet).
+   */
+  public async authorizeCharging() {
+    try {
+      await this.api.authorizeCharge(this.getData().id);
+      return true;
+    } catch (e) {
+      this.logToDebug(`authorizeCharging failure: ${e}`, e);
+      throw new Error(`${this.homey.__('errors.failed_authorize_charging')}: ${e}`, { cause: e });
     }
   }
 

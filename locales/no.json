@@ -12,6 +12,7 @@
     "authentication_failed": "Zaptec avviste innloggingen, reparer enheten for å logge inn på nytt",
     "missing_credentials": "Ingen Zaptec-innlogging er lagret for denne laderen, reparer enheten for å logge inn på nytt",
     "failed_resume_charging": "Kunne ikke starte lading",
+    "failed_authorize_charging": "Kunne ikke autorisere lading",
     "resume_disconnected": "ingen bil er tilkoblet",
     "resume_awaiting_authorization": "laderen venter på autorisering. Zaptec kan bare gjenoppta en pauset økt, en ny økt starter når bilen er autorisert",
     "resume_schedule_active": "en ladeplan i Zaptec er aktiv, og Zaptec gjenopptar ikke lading mens den er det",

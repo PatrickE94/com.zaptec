@@ -69,6 +69,10 @@ class Go2Driver extends Homey.Driver {
       .getActionCard('go2_start_charging')
       .registerRunListener(async ({ device }) => device.startCharging());
 
+    this.homey.flow
+      .getActionCard('go2_authorize_charging')
+      .registerRunListener(async ({ device }) => device.authorizeCharging());
+
     this.homey.flow.getActionCard('go2_stop_charging').registerRunListener(async ({ device }) => device.stopCharging());
 
     this.homey.flow

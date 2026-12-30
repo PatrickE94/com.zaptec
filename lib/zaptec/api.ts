@@ -486,6 +486,18 @@ export class ZaptecApi {
     if (response.statusCode !== 200) throw new Error(`Unexpected response statusCode ${response.statusCode}`);
   }
 
+  /**
+   * Authorize a session that waits for authorization, as if the owner
+   * authorized it in the Zaptec app. Needed when the installation requires
+   * authorization: ResumeCharging leaves such a session in Connected_Requesting.
+   * Not in the public API docs; pyzaptec uses the same endpoint.
+   */
+  public async authorizeCharge(chargerId: string): Promise<void> {
+    const { response } = await this.post(`/api/chargers/${chargerId}/authorizecharge`);
+
+    if (response.statusCode !== 200) throw new Error(`Unexpected response statusCode ${response.statusCode}`);
+  }
+
   public async lockCharger(chargerId: string, lock: boolean): Promise<void> {
     const { response } = await this.post<TokenResponse>(`/api/chargers/${chargerId}/localSettings`, {
       Cable: {

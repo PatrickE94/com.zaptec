@@ -272,6 +272,17 @@
       }
     },
     {
+      "id": "authorize_charging",
+      "title": {
+        "en": "Authorize charging",
+        "no": "Autoriser lading"
+      },
+      "hint": {
+        "en": "Authorizes a session that waits for authorization, like authorizing it in the Zaptec app.",
+        "no": "Autoriserer en økt som venter på autorisering, som i Zaptec-appen."
+      }
+    },
+    {
       "id": "stop_charging",
       "title": {
         "en": "Stop charging",
